@@ -1,0 +1,22 @@
+[Unit]
+Description=DevOps Flask Web Application
+After=network.target
+
+[Service]
+User=devops
+Group=devops
+
+WorkingDirectory=/opt/devops-app/app
+
+EnvironmentFile=/etc/devops-app/devops-app.env
+
+ExecStart=/opt/devops-app/venv/bin/gunicorn \
+    --workers 2 \
+    --bind 127.0.0.1:5000 \
+    app:app
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
