@@ -31,3 +31,16 @@ Use curl to test the endpoints:
     curl http://localhost/
     curl http://localhost/health
     curl http://localhost/info
+## Response Validation
+
+The health endpoint should return:
+
+- HTTP status: 200 OK
+- Content-Type: application/json
+- Status field: healthy
+- Application field: DevOps Server Monitor
+- Timestamp field: Current server timestamp
+
+Example test:
+
+    curl -i http://localhost/health
